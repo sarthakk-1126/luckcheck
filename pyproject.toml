@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "luckcheck"
+version = "0.1.0"
+description = "Did your backtest beat random portfolios, or just get lucky? Compare any strategy with random baskets from the same universe."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "MarketDeck", email = "support@marketdeck.in" }]
+keywords = ["backtest", "trading", "quant", "random portfolios", "overfitting", "data snooping", "finance"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Science/Research",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://marketdeck.in/desk/"
+"Hosted version" = "https://marketdeck.in/desk/"
+Source = "https://github.com/sarthakk-1126/luckcheck"
+
+[project.scripts]
+luckcheck = "luckcheck.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/luckcheck"]
